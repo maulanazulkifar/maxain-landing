@@ -1,0 +1,19 @@
+{
+  "name": "maxain-films",
+  "version": "1.0.0",
+  "description": "Maxain Films - Virtual worlds, crafted cinematically.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cinematic",
+    "production",
+    "virtual-production",
+    "webgl",
+    "portfolio"
+  ],
+  "author": "Maxain Films",
+  "license": "MIT"
+}

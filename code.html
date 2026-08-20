@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maxain Films - Cinematic Production</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#282a2b",
+                        "surface": "#121414",
+                        "surface-container-low": "#1a1c1c",
+                        "inverse-on-surface": "#2f3131",
+                        "on-background": "#e2e2e2",
+                        "on-primary-fixed-variant": "#46464b",
+                        "on-primary-container": "#7e7d83",
+                        "surface-bright": "#38393a",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c7c6cb",
+                        "secondary-container": "#796000",
+                        "on-secondary-fixed": "#231b00",
+                        "surface-container-highest": "#333535",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#ffe086",
+                        "tertiary": "#c7c6cb",
+                        "tertiary-fixed-dim": "#c7c6cb",
+                        "surface-container-lowest": "#0c0f0f",
+                        "tertiary-fixed": "#e3e2e7",
+                        "outline-variant": "#46464b",
+                        "on-error": "#690005",
+                        "on-primary": "#2f3035",
+                        "primary-fixed-dim": "#c7c6cb",
+                        "error-container": "#93000a",
+                        "secondary": "#e4c463",
+                        "primary-container": "#121317",
+                        "background": "#121414",
+                        "surface-variant": "#333535",
+                        "primary": "#c7c6cb",
+                        "on-tertiary-container": "#7e7d82",
+                        "on-primary-fixed": "#1a1b20",
+                        "on-tertiary-fixed": "#1a1b1f",
+                        "inverse-surface": "#e2e2e2",
+                        "secondary-fixed-dim": "#e4c463",
+                        "tertiary-container": "#121317",
+                        "outline": "#919095",
+                        "surface-tint": "#c7c6cb",
+                        "primary-fixed": "#e3e2e7",
+                        "on-secondary": "#3c2f00",
+                        "on-secondary-container": "#ffdd79",
+                        "on-tertiary": "#2f3034",
+                        "surface-dim": "#121414",
+                        "on-surface": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-container": "#1e2020",
+                        "on-tertiary-fixed-variant": "#46464b",
+                        "inverse-primary": "#5e5e63"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px",
+                        "margin-desktop": "80px",
+                        "container-max": "1440px",
+                        "element-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "metadata": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "metadata": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .grain-overlay {
+            position: relative;
+        }
+        .grain-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden selection:bg-secondary/30 selection:text-secondary">
+<!-- TopNavBar from JSON -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-500" id="mainNav">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 w-full max-w-container-max mx-auto">
+<a class="font-headline-sm text-headline-sm tracking-widest text-on-surface dark:text-on-surface hover:text-secondary transition-colors duration-300" href="#">
+                MAXAIN FILMS
+            </a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#showreel">SHOWREEL</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-secondary border-b border-secondary pb-1 opacity-70 transition-opacity" href="#works">WORKS</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#roster">ROSTER</a>
+<a class="font-label-caps text-label-caps text-on-surface dark:text-on-surface hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#inquiry">INQUIRY</a>
+</div>
+<a class="hidden md:flex items-center font-label-caps text-label-caps text-on-surface hover:text-secondary transition-colors" href="#inquiry">
+                INQUIRE <span class="material-symbols-outlined ml-1 text-[16px]">arrow_forward</span>
+</a>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-screen min-h-[800px] flex items-center justify-center pt-24 px-margin-mobile md:px-margin-desktop overflow-hidden">
+<!-- Animation Background -->
+<!-- STITCH_SHADER_START:ANIMATION_6 class="absolute inset-0 w-full h-full opacity-60 mix-blend-screen" -->
+<div class="absolute inset-0 w-full h-full opacity-60 mix-blend-screen" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_6" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_6');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Slow, cinematic drift
+    float t = u_time * 0.05;
+    
+    // Create soft, atmospheric smoke/nebula effect
+    float n = 0.0;
+    vec2 p = uv * 3.0;
+    float amp = 0.5;
+    for(int i = 0; i < 4; i++) {
+        n += noise(p + t) * amp;
+        p *= 2.0;
+        amp *= 0.5;
+    }
+    
+    // Color palette based on charcoal and deep blacks
+    vec3 color1 = vec3(0.05, 0.05, 0.07); // Deep charcoal
+    vec3 color2 = vec3(0.12, 0.13, 0.17); // Slightly lighter charcoal
+    
+    vec3 finalColor = mix(color1, color2, n * 0.5 + 0.5 * sin(uv.y * 2.0 + t));
+    
+    // Add a very subtle vignette
+    float vignette = 1.0 - length(uv - 0.5) * 1.2;
+    finalColor *= smoothstep(0.0, 0.8, vignette);
+    
+    // Add a tiny bit of "film grain"
+    float grain = (noise(uv + u_time) - 0.5) * 0.02;
+    finalColor += grain;
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_6 -->
+<!-- Vignette/Gradient overlay for text legibility -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-surface/80 pointer-events-none"></div>
+<div class="relative z-10 w-full max-w-container-max mx-auto flex flex-col items-start justify-end pb-24 md:pb-32 h-full fade-in-section">
+<p class="font-label-caps text-label-caps text-secondary mb-4 tracking-[0.2em] uppercase">Film · Virtual Production · Digital Experiences</p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl leading-tight mb-8 drop-shadow-2xl">
+                Virtual worlds,<br/>crafted cinematically.
+            </h1>
+<a class="group flex items-center gap-2 font-label-caps text-label-caps text-on-surface hover:text-secondary transition-colors duration-300 py-3 border-b border-transparent hover:border-secondary" href="#works">
+                VIEW SELECTED WORKS 
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</header>
+<main>
+<!-- Selected Works Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="works">
+<div class="flex items-center gap-4 mb-24 fade-in-section">
+<span class="font-label-caps text-label-caps text-secondary">01</span>
+<div class="h-[1px] w-12 bg-secondary/50"></div>
+<h2 class="font-label-caps text-label-caps text-on-surface tracking-widest">SELECTED WORKS</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Project 1 (Full Width/Large) -->
+<article class="md:col-span-12 group cursor-pointer fade-in-section">
+<div class="relative overflow-hidden aspect-[16/9] bg-surface-container-low grain-overlay mb-6">
+<img alt="THE FRAGMENTED REALM" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter grayscale-[20%] group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvVhbNWy4S8brbBqOQx-e0yFfJ6JeUe8QXC2WkpJsBp_Dn4CH7xq_XSC2qni91BlOXW1erFRpDrLZAdnOhkX6GMVESqrTwTwp9LFPDHoGlS1u4ddg7k6VRbt4Or8EG1faIuSMJCnqcIfH7ZxnE7NDuqZTTi-fK9kz4DkHX5nCkzJCdX6fHWkJh0K38pS-mTqY18JdiV1qLAFFtw7Qml7smrakLY3YmvPxpC-PHA0LGGufLNZF5aHF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface mb-2 group-hover:text-secondary transition-colors">THE FRAGMENTED REALM</h3>
+<p class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider">Digital Experience · 2026 | Direction · Virtual Production · 3D Environment</p>
+</div>
+<div class="hidden md:block w-12 h-[1px] bg-outline-variant group-hover:bg-secondary transition-colors"></div>
+</div>
+</article>
+<!-- Project 2 (Asymmetrical) -->
+<article class="md:col-span-8 md:col-start-3 mt-32 group cursor-pointer fade-in-section">
+<div class="relative overflow-hidden aspect-[4/3] bg-surface-container-low grain-overlay mb-6">
+<img alt="AEGIS TOWER" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter grayscale-[40%] group-hover:grayscale-[10%]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM6RZVuwtjR2-hrqVTldYT8F9PKWgr4g1kuT8Fuv4m0pyAOsdF4vtWMdvuyogaeP39INgVqM1xbk9aJItvOupL-aMjba_lAFB7JnkNrzTHMou72ryAGyVv-6CMFOINEZ0Ipc19E3d7o5idotOmiFjIFroozhk4lBI6sJwVHZiDly-wJMxRmURzXR9UN0JmWYDeJr4fKEtIVfdzvB4s3rPPI0RchT8vOtuBELgnjAztz-NCSifsKOpc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-2 group-hover:text-secondary transition-colors">AEGIS TOWER</h3>
+<p class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider">Virtual Production · 2025 | Art Direction · World Building</p>
+</div>
+</article>
+</div>
+</section>
+<!-- The Collective Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/10" id="roster">
+<div class="max-w-container-max mx-auto">
+<div class="flex items-center gap-4 mb-24 fade-in-section">
+<span class="font-label-caps text-label-caps text-secondary">02</span>
+<div class="h-[1px] w-12 bg-secondary/50"></div>
+<h2 class="font-label-caps text-label-caps text-on-surface tracking-widest">THE COLLECTIVE</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-24">
+<!-- Roster 1 -->
+<div class="fade-in-section group">
+<div class="relative overflow-hidden aspect-[3/4] mb-6 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Elias Vance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3WWSqUpAuANhBQT6daJRdcERLhBAKp41xfWiwvEdClO5C4uMdVNq9Y0GZIfnZxDiP92CrJOp2XLIa_s__-V651ukEldQ_mBHRt8S-mhBKicvKHJNDV-JV_Ts6mOoHsqtsFtWl7niwbCvBOnV8R4QrRX4mcmQFPFcH7KhVT0UaJzPaEb8l_vn3uPOfPDC9nXfczTFLoFcBqsporHAUOagSBjQ3yFmzrOf6lgVsY4GQzrW1Ocsmtnrw"/>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-1">ELIAS VANCE</h3>
+<p class="font-metadata text-metadata text-secondary tracking-widest uppercase">CGI DIRECTOR</p>
+</div>
+<!-- Roster 2 -->
+<div class="fade-in-section group md:mt-32">
+<div class="relative overflow-hidden aspect-[3/4] mb-6 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Marcus Thorne" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYaznwPbkR3b_rIqwEZu-rP07O2NJQfsd_X5HXo5tHnpucNu3NIAg8Xom2j2o2_O-JHlSacRgYzhZu_yRLdw7TDwzHdx87mOkgoCp8SH4OjBQkU1QG2jLQMjGosy2Epn-zeOFdEk65c6shJ5nQ_2mmD-hOyiDufbRABD1wR9doauAJX9nl7uPthtLkUCcwd4b9GAgo_qICNgZfOVOaw_ZNAHt2pZ_X1xWM6D2Wd_Bqa5MfPPZJtZfL"/>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-1">MARCUS THORNE</h3>
+<p class="font-metadata text-metadata text-secondary tracking-widest uppercase">LIGHTING / ART DIRECTION</p>
+</div>
+</div>
+<div class="text-center fade-in-section">
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-on-surface hover:text-secondary transition-colors duration-300 py-3 border-b border-transparent hover:border-secondary" href="#">
+                        BECOME PART OF THE COLLECTIVE 
+                        <span class="material-symbols-outlined transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Inquiry Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface relative overflow-hidden" id="inquiry">
+<!-- Subtle glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-2xl mx-auto relative z-10 fade-in-section text-center mb-16">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-4">HAVE A WORLD TO BUILD?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Inquire about our virtual production capabilities.</p>
+</div>
+<form class="max-w-2xl mx-auto space-y-8 fade-in-section relative z-10">
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 group-focus-within:text-secondary transition-colors" for="name">NAME</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary text-on-surface font-body-md py-2 px-0 focus:ring-0 transition-colors" id="name" placeholder="Enter your name" type="text"/>
+</div>
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 group-focus-within:text-secondary transition-colors" for="email">EMAIL</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary text-on-surface font-body-md py-2 px-0 focus:ring-0 transition-colors" id="email" placeholder="Enter your email" type="email"/>
+</div>
+<div class="group">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 group-focus-within:text-secondary transition-colors" for="project">PROJECT DETAILS</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary text-on-surface font-body-md py-2 px-0 focus:ring-0 transition-colors resize-none" id="project" placeholder="Tell us about your vision" rows="4"></textarea>
+</div>
+<button class="font-label-caps text-label-caps bg-secondary text-on-secondary px-8 py-4 hover:bg-secondary-fixed transition-colors duration-300 w-full md:w-auto mt-4" type="submit">
+                    SUBMIT INQUIRY
+                </button>
+</form>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="w-full py-section-gap border-t border-outline-variant/10 bg-surface dark:bg-surface">
+<div class="flex flex-col items-center gap-element-gap px-margin-desktop max-w-container-max mx-auto text-center fade-in-section">
+<h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-on-surface tracking-widest">MAXAIN FILMS</h2>
+<nav class="flex flex-wrap justify-center gap-8 my-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#">INSTAGRAM</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#">VIMEO</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#">EMAIL</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#">PRIVACY</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary transition-colors duration-300" href="#">TERMS</a>
+</nav>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 MAXAIN FILMS. Cinematic worlds. Built with precision.</p>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for fade-in animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Nav background opacity on scroll
+            const nav = document.getElementById('mainNav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-lg', 'shadow-black/20');
+                } else {
+                    nav.classList.remove('shadow-lg', 'shadow-black/20');
+                }
+            });
+        });
+    </script>
+</body></html>

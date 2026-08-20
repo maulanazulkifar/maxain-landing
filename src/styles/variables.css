@@ -1,0 +1,84 @@
+/* ==========================================================================
+   MAXAIN FILMS - DESIGN SYSTEM TOKENS
+   Strict adherence to Cinematic Noir & Editorial specification
+   ========================================================================== */
+
+:root {
+  /* Surface & Background Palette */
+  --color-surface: #121414;
+  --color-surface-dim: #121414;
+  --color-surface-bright: #38393a;
+  --color-surface-container-lowest: #0c0f0f;
+  --color-surface-container-low: #1a1c1c;
+  --color-surface-container: #1e2020;
+  --color-surface-container-high: #282a2b;
+  --color-surface-container-highest: #333535;
+  
+  /* Text & On-Surface Colors */
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #c7c6cb;
+  --color-on-surface-muted: #919095;
+  --color-inverse-surface: #e2e2e2;
+  --color-inverse-on-surface: #2f3131;
+
+  /* Primary Brand (Near Black Canvas) */
+  --color-primary: #121317;
+  --color-on-primary: #e2e2e2;
+  --color-primary-container: #1a1b1f;
+  --color-on-primary-container: #c7c6cb;
+
+  /* Secondary (Muted Antique Gold Accent) */
+  --color-secondary: #e4c463;
+  --color-secondary-gold: #c7a94b;
+  --color-secondary-bright: #ffe086;
+  --color-on-secondary: #231b00;
+  --color-secondary-container: #796000;
+  --color-on-secondary-container: #ffdd79;
+
+  /* Outlines & Borders */
+  --color-outline: #919095;
+  --color-outline-variant: #46464b;
+  --color-outline-subtle: rgba(70, 70, 75, 0.4);
+
+  /* Typography - Montserrat Modern Cinematic Studio */
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Montserrat', sans-serif;
+  --font-primary: 'Montserrat', sans-serif;
+
+  /* Typography Scale */
+  --font-display-lg: 900 68px/76px var(--font-sans);
+  --font-display-lg-mobile: 800 40px/48px var(--font-sans);
+  --font-headline-xl: 800 42px/50px var(--font-sans);
+  --font-headline-lg: 700 28px/36px var(--font-sans);
+  --font-headline-sm: 600 22px/30px var(--font-sans);
+  
+  --font-body-lg: 400 16px/26px var(--font-sans);
+  --font-body-md: 400 14px/22px var(--font-sans);
+  --font-metadata: 500 13px/18px var(--font-sans);
+  --font-label-caps: 700 11px/16px var(--font-sans);
+
+  /* Spacing Scale */
+  --container-max: 1440px;
+  --gutter: 32px;
+  --margin-desktop: 80px;
+  --margin-tablet: 40px;
+  --margin-mobile: 24px;
+  --section-gap: 120px;
+  --section-gap-mobile: 80px;
+  --element-gap: 24px;
+
+  /* Transitions & Motion */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-cinematic: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Atmospheric Shadows / Tonal Elevations */
+  --shadow-subtle: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --shadow-elevation: 0 20px 40px -15px rgba(0, 0, 0, 0.9);
+  --gold-glow: 0 0 25px rgba(228, 196, 99, 0.15);
+  --gold-glow-intense: 0 0 35px rgba(228, 196, 99, 0.35);
+
+  /* Geometry constraint: 0px sharp corners strictly enforced */
+  --border-radius-sharp: 0px;
+}

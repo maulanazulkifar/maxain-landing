@@ -35,13 +35,6 @@ export function renderHero(containerId = 'hero-mount') {
             WATCH SHORT FILM
           </button>
         </div>
-
-        <div class="hero-specs-bar">
-          <div class="hero-spec-item">
-            <span class="hero-spec-label">PRIMARY ENGINE</span>
-            <span class="hero-spec-value">GTA V · Rockstar Editor</span>
-          </div>
-        </div>
       </div>
     </header>
   `;

@@ -22,8 +22,11 @@ export function renderInquiryForm(containerId = 'inquiry-mount') {
 
         <div style="max-width: 680px; margin: 0 auto 48px; text-align: center;" class="reveal-on-scroll">
           <h2 class="font-headline-xl" style="color: var(--color-on-surface); margin-bottom: 12px;">READY TO ELEVATE YOUR SERVER?</h2>
-          <p class="font-body-lg" style="color: var(--color-on-surface-variant);">
+          <p class="font-body-lg" style="color: var(--color-on-surface-variant); margin-bottom: 8px;">
             Commission a bespoke cinematic production for your FiveM server, faction, or brand. We deliver premium visual content that sets you apart.
+          </p>
+          <p class="font-metadata" style="color: var(--color-on-surface-muted);">
+            DIRECT EMAIL: <a href="mailto:contact.maxain@gmail.com" style="color: var(--color-secondary); text-decoration: underline;">contact.maxain@gmail.com</a>
           </p>
         </div>
 

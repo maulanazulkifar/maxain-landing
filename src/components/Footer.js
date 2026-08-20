@@ -15,9 +15,7 @@ export function renderFooter(containerId = 'footer-mount') {
           <a class="footer-link" href="#showreel">SHOWREEL</a>
           <a class="footer-link" href="#works">PROJECTS</a>
           <a class="footer-link" href="#roster">THE COLLECTIVE</a>
-          <a class="footer-link" href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
-          <a class="footer-link" href="https://vimeo.com" target="_blank" rel="noopener">VIMEO</a>
-          <a class="footer-link" href="mailto:contact@maxainfilms.com">CONTACT</a>
+          <a class="footer-link" href="mailto:contact.maxain@gmail.com" style="color: var(--color-secondary);">contact.maxain@gmail.com</a>
         </nav>
 
         <p class="footer-copyright">
